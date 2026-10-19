@@ -69,7 +69,24 @@ int main(void)
             case 0:
                 printf("Chiusura del programma...");
                 break;
+            case 7:
+                // Inverti una stringa
+                printf("Inserisci la stringa: ");
+                str = (char*) malloc(sizeof(char) * DIM);
+                gets(str);
+                invertiUnaStringa(str);
+                break;
+            case 8:
+                dimStr = (int*) malloc(sizeof(int));
+                printf("inserisci dimensione stringa: ");
+                scanf("%d", dimStr);
+                str = (char*) malloc(sizeof(char) * (*dimStr + 1));
 
+                *(str + strlen(str)) = '\0';
+
+                printf("Stringa finale: %s\n", str);
+                generaStringaCasuale(str, *dimStr, 'a', 'z');
+                break;
             default:
                 printf("Opzione non disponibile");
                 break;
@@ -78,6 +95,39 @@ int main(void)
     free(scelta);
 
     return 0;
+}
+
+void generaStringaCasuale(char* str, int *dim,char min,char max)
+{
+    int i = 0;
+    i = (int*) malloc(sizeof(int));
+    for(i = 0; i < *dim; i++)
+    {
+        *(str + i) = rand() % (max - min + 1) + min;
+    }
+    *(str + *dim) = '\0';
+}
+
+void invertiUnaStringa(char* str)
+{
+    char *inizio;
+    char *fine;
+    char *temp = (char*) malloc(sizeof(char));
+
+    inizio = str;
+    fine = str + strlen(str) - 1;
+
+    while (inizio < fine)
+    {
+        *temp = *inizio;
+        *inizio = *fine;
+        *fine = *temp;
+
+        inizio++;
+        fine--;
+    }
+    printf("La stringa invertita e': %s", str);
+    free(temp);
 }
 
 void visualizzaMenu()
@@ -89,6 +139,7 @@ void visualizzaMenu()
     printf("4. Cerca un valore in un vettore\n");
     printf("5. Calcola minimo, massimo e media di un vettore\n");
     printf("6. Concatena due stringhe\n");
+    printf("7. Inverti una stringa\n");
     printf("0. Esci\n");
 }
 
@@ -108,4 +159,15 @@ int verificaPalindroma(char* str)
         return 1;
     }
     return 0;
+}
+
+void concatenaStringhe(char* str1, char* str2)
+{
+    char *inizio;
+
+    for(;*str2 != '\0'; str2++, inizio++)
+    {
+        *inizio = *str2;
+    }
+    *inizio = '\0';
 }
