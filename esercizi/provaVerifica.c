@@ -229,8 +229,30 @@ int *contaVocali(char *str)
 {
     int *ast = (int *)calloc(1, sizeof(int));
     int *cont = (int *)calloc(1, sizeof(int));
-    while ()
+
+    while (*str != '\0' && *str != '*')
     {
         str++;
     }
+
+    if (*str == '*')
+    {
+        str++;
+    }
+
+    while (*str != '\0' && *str != '*')
+    {
+        if (*str == 'a' || *str == 'e' || *str == 'i' ||
+            *str == 'o' || *str == 'u' ||
+            *str == 'A' || *str == 'E' || *str == 'I' ||
+            *str == 'O' || *str == 'U')
+        {
+            (*cont)++;
+        }
+
+        str++;
+    }
+
+    free(ast);
+    return cont;
 }
